@@ -1,0 +1,233 @@
+#include "main.h"
+#include "lemlib/api.hpp" // IWYU pragma: keep
+
+// controller
+pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
+// motor groups
+pros::MotorGroup leftMotors({-3, -4}, pros::MotorGearset::green); // left motor group - ports 
+pros::MotorGroup rightMotors({1, 2}, pros::MotorGearset::green); // right motor group - ports 
+pros::MotorGroup Lift({-11, 20}, pros::MotorGearset::red); // arm motor - port 11
+
+//Motors
+pros::Motor Claw(16, pros::MotorGearset::green); // flywheel motor - port 17
+pros::Motor ClawYukariAsagi(18, pros::MotorGearset::green); // arm motor - port 16
+pros::Motor Intake1(6, pros::MotorGearset::green); // intake motor - port 6
+pros::Motor Intake2(-8, pros::MotorGearset::green); // intake motor - port 7
+
+
+// Inertial Sensor on port 21
+pros::Imu imu(21);
+
+// tracking wheels
+// horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed
+// pros::Rotation horizontalEnc(20);
+// vertical tracking wheel encoder. Rotation sensor, port 11, reversed
+pros::Rotation verticalEnc(-15);
+// horizontal tracking wheel. 2.75" diameter, 5.75" offset, back of the robot (negative)
+//lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_275, -5.75);
+// vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot (negative)
+lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_275_HALF, -2.5);
+
+// drivetrain settings
+lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
+                              &rightMotors, // right motor group
+                              13.5, // 13.5 inch track width
+                              lemlib::Omniwheel::NEW_275, // using new 2.75" omnis
+                              266.67, // drivetrain rpm is 266.67
+                              8 // horizontal drift is 8. If we had just omni wheels, it would have been 2
+);
+
+// lateral motion controller
+lemlib::ControllerSettings linearController(12, // proportional gain (kP)
+                                            0, // integral gain (kI)
+                                            20, // derivative gain (kD)
+                                            0, // anti windup
+                                            0, // small error range, in inches
+                                            0, // small error range timeout, in milliseconds
+                                            0, // large error range, in inches
+                                            0, // large error range timeout, in milliseconds
+                                            0 // maximum acceleration (slew)
+);
+
+// angular motion controller
+lemlib::ControllerSettings angularController(4, // proportional gain (kP)
+                                             0, // integral gain (kI)
+                                             15, // derivative gain (kD)
+                                             0, // anti windup
+                                             0, // small error range, in degrees
+                                             0, // small error range timeout, in milliseconds
+                                             0, // large error range, in degrees
+                                             0, // large error range timeout, in milliseconds
+                                             0 // maximum acceleration (slew)
+);
+
+// sensors for odometry
+lemlib::OdomSensors sensors(&vertical, // vertical tracking wheel
+                            nullptr, // vertical tracking wheel 2, set to nullptr as we don't have a second one
+                            nullptr, // horizontal tracking wheel
+                            nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
+                            &imu // inertial sensor
+);
+
+// input curve for throttle input during driver control
+lemlib::ExpoDriveCurve throttleCurve(3, // joystick deadband out of 127
+                                     10, // minimum output where drivetrain will move out of 127
+                                     1.019 // expo curve gain
+);
+
+// input curve for steer input during driver control
+lemlib::ExpoDriveCurve steerCurve(3, // joystick deadband out of 127
+                                  10, // minimum output where drivetrain will move out of 127
+                                  1.019 // expo curve gain
+);
+
+// create the chassis
+lemlib::Chassis chassis(drivetrain, linearController, angularController, sensors, &throttleCurve, &steerCurve);
+
+/**
+ * Runs initialization code. This occurs as soon as the program is started.
+ *
+ * All other competition modes are blocked by initialize; it is recommended
+ * to keep execution time for this mode under a few seconds.
+ */
+void initialize() {
+    pros::lcd::initialize(); // initialize brain screen
+    chassis.calibrate(); // calibrate sensors
+
+    // the default rate is 50. however, if you need to change the rate, you
+    // can do the following.
+    // lemlib::bufferedStdout().setRate(...);
+    // If you use bluetooth or a wired connection, you will want to have a rate of 10ms
+
+    // for more information on how the formatting for the loggers
+    // works, refer to the fmtlib docs
+
+    // thread to for brain screen and position logging
+    pros::Task screenTask([&]() {
+        while (true) {
+            // print robot location to the brain screen
+            pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
+            pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
+            pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
+            // log position telemetry
+            lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
+            // delay to save resources
+            pros::delay(50);
+        }
+    });
+}
+
+/**
+ * Runs while the robot is disabled
+ */
+void disabled() {}
+
+/**
+ * runs after initialize if the robot is connected to field control
+ */
+void competition_initialize() {}
+
+
+void autonomous() {
+    chassis.setPose(0, 0, 0);
+
+    chassis.moveToPoint(0, -20, 700, lemlib::MoveToPointParams{.forwards = false});
+    ClawYukariAsagi.move_absolute(-1150, 100);
+    chassis.turnToHeading(90.0, 1000);
+    chassis.moveToPoint(-28, -23, 1500, lemlib::MoveToPointParams{.forwards = false});
+    chassis.waitUntilDone();
+    Claw.move_velocity(127);
+    pros::delay(600);
+    Claw.move(0);
+    Lift.move_absolute(700, 300);
+    //Lift.move_absolute(700,100);
+    chassis.moveToPoint(0, -20, 600, lemlib::MoveToPointParams{.forwards = true});
+    chassis.turnToHeading(0,700);
+
+    chassis.moveToPoint(0, 10, 700);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+    chassis.moveToPoint(0, 10, 700);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+
+
+
+
+}
+
+/**
+ * Runs in driver control
+ */
+void opcontrol() {
+
+    // motor brake mode should hold the arm in place once it reaches target
+    Claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    ClawYukariAsagi.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    Lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+    // controller
+    // loop to continuously update motors
+    while (true) {
+        // get joystick positions
+        int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+        int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+
+        // move the chassis with curvature drive
+        chassis.arcade(leftY, rightX);
+
+        //Lift control
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            Lift.move_velocity(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            Lift.move_velocity(-127);
+        } else {
+            Lift.move_velocity(0);
+        }
+
+
+        // L1/L2 run the intake together; LEFT runs the two loader motors oppositely
+        const bool loaderPressed = controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT);
+        const bool intakeForward = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
+        const bool intakeReverse = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+
+        if (loaderPressed) {
+            Intake1.move_velocity(127);
+            Intake2.move_velocity(-127);
+            Claw.move(-127);
+        } else if (intakeForward) {
+            Intake1.move_velocity(127);
+            Intake2.move_velocity(127);
+            Claw.move(-127);
+        } else if (intakeReverse) {
+            Intake1.move_velocity(-127);
+            Intake2.move_velocity(-127);  
+            Claw.move(127);
+        } else {
+            Intake1.move_velocity(0);
+            Intake2.move_velocity(0);
+            Claw.move(0);
+        }
+
+        // Claw 90 derece kontrol
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+
+            ClawYukariAsagi.move_absolute(-1300, 100); 
+
+} 
+        else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+            // Y tuşuna basınca 0 pozisyonuna (başlangıç noktasına) geri dön
+
+            ClawYukariAsagi.move_absolute(0, 127);
+
+        }
+         else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+            // X tuşuna basınca 90 pozisyonuna dön
+
+            ClawYukariAsagi.move_absolute(-1150, 100);
+
+        }   
+
+        // delay to save resources
+        pros::delay(20);
+    }
+}

@@ -1,0 +1,144 @@
+#include "main.h"
+#include "lemlib/api.hpp"
+pros::Controller controller(pros::E_CONTROLLER_MASTER);
+pros::MotorGroup leftMotors({3, 4}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({-1, -2}, pros::MotorGearset::blue);
+pros::Motor Claw(16, pros::MotorGearset::green);
+pros::Motor ClawYukariAsagi(18, pros::MotorGearset::green);
+pros::Motor Intake(-8, pros::MotorGearset::green);
+pros::Motor Lift1(-11, pros::MotorGearset::green);
+pros::Motor Lift2(15, pros::MotorGearset::green);
+pros::Imu imu(6);
+pros::Rotation verticalEnc(5);
+lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_2, -2.5);
+lemlib::Drivetrain drivetrain(&leftMotors,
+                              &rightMotors,
+                              13.5,
+                              lemlib::Omniwheel::NEW_275,
+                              450,
+                              8
+);
+lemlib::ControllerSettings linearController(12,
+                                            0,
+                                            20,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+);
+
+// angular motion controller
+lemlib::ControllerSettings angularController(4,
+                                             0,
+                                             15,
+                                             0,
+                                             0,
+                                             0,
+                                             0,
+                                             0,
+                                             0
+);
+lemlib::OdomSensors sensors(&vertical,
+                            nullptr,
+                            nullptr,
+                            nullptr,
+                            &imu
+);
+lemlib::ExpoDriveCurve throttleCurve(3,
+                                     10,
+                                     1.019
+);
+lemlib::ExpoDriveCurve steerCurve(3,
+                                  10,
+                                  1.019
+);
+lemlib::Chassis chassis(drivetrain, linearController, angularController, sensors, &throttleCurve, &steerCurve);
+void LiftHareket(int Goal) {
+    Lift1.move_absolute(Goal, 100);
+    Lift2.move_absolute(Goal, 100);
+}
+void initialize() {
+    pros::lcd::initialize();
+    chassis.calibrate();
+    pros::Task screenTask([&]() {
+        while (true) {
+            // print robot location to the brain screen
+            pros::lcd::print(0, "X: %f", chassis.getPose().x);
+            pros::lcd::print(1, "Y: %f", chassis.getPose().y);
+            pros::lcd::print(2, "Theta: %f", chassis.getPose().theta);
+            lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
+            pros::delay(50);
+        }
+    });
+}
+void disabled() {}
+void competition_initialize() {}
+void autonomous() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, -20, 700, lemlib::MoveToPointParams{.forwards = false});
+    ClawYukariAsagi.move_absolute(-1150, 100);
+    chassis.turnToHeading(90.0, 1000);
+    chassis.moveToPoint(-28, -23, 1500, lemlib::MoveToPointParams{.forwards = false});
+    chassis.waitUntilDone();
+    Claw.move_velocity(127);
+    pros::delay(600);
+    Claw.move(0);
+    LiftHareket(700);
+    chassis.moveToPoint(0, -20, 600, lemlib::MoveToPointParams{.forwards = true});
+    chassis.turnToHeading(0,700);
+    chassis.moveToPoint(0, 10, 700);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+    chassis.moveToPoint(0, 10, 700);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+}
+void opcontrol() {
+    int ClawYukariAsagiFlag = 0;
+    ClawYukariAsagi.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    Lift1.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    Lift2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    while (true) {
+        int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+        int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+        chassis.arcade(leftY, rightX);
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            Lift1.move_velocity(127);
+            Lift2.move_velocity(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y)) {
+            Lift1.move_velocity(-127);
+            Lift2.move_velocity(-127);
+        } else {
+            Lift1.brake();
+            Lift2.brake();
+        }
+        const bool intakeForward = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
+        const bool intakeReverse = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+        if (intakeForward) {
+            Intake.move(127);
+            Claw.move(-127);
+        } else if (intakeReverse) {
+            Intake.move(-127);
+            Claw.move(127);
+        } else {
+            Intake.move(0);
+            Claw.move(0);
+        }
+        if (ClawYukariAsagiFlag == 0 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B))
+        {
+            ClawYukariAsagi.move_absolute(-1000, 100);
+            ClawYukariAsagiFlag = 1;
+        }
+        else if (ClawYukariAsagiFlag == 1 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B))
+        {
+            ClawYukariAsagi.move_absolute(-0, 100);
+            ClawYukariAsagiFlag = 0;
+        }
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN))
+        {
+            ClawYukariAsagi.move_absolute(-1500, 100);
+            ClawYukariAsagiFlag = 1;
+        }
+        pros::delay(20);
+    }
+}
