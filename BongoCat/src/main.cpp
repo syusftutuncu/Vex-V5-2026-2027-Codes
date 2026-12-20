@@ -223,14 +223,14 @@ void opcontrol() {
         else if (ClawYukariAsagiFlag == 1 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(-0, 100);
+            ClawYukariAsagi.move_absolute(0, 100);
             ClawYukariAsagiFlag = 0;
         }
 
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(-1500, 100);
+            ClawYukariAsagi.move_absolute(-1400, 100);
             ClawYukariAsagiFlag = 1;
         }
 
