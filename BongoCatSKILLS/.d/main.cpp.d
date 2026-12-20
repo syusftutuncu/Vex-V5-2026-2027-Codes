@@ -169,13 +169,13 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_event.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/lv_indev.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/core/lv_group.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/lv_conf_internal.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_types.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_ll.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_area.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_timer.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_event.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/core/lv_group.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/lv_conf_internal.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_types.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_ll.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_area.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_timer.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_event.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h \
  include/liblvgl/core/../stdlib/builtin/lv_tlsf.h \
  include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h \
@@ -665,7 +665,18 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/pros/motors.hpp include/pros/optical.hpp include/pros/optical.h \
  include/pros/rotation.hpp include/pros/rotation.h include/pros/rtos.hpp \
  include/pros/screen.hpp include/pros/screen.h include/pros/vision.hpp \
- include/pros/vision.h
+ include/pros/vision.h include/lemlib/api.hpp include/lemlib/pid.hpp \
+ include/lemlib/pose.hpp include/lemlib/util.hpp \
+ include/lemlib/chassis/chassis.hpp include/pros/imu.hpp \
+ include/lemlib/asset.hpp include/lemlib/chassis/trackingWheel.hpp \
+ include/pros/motor_group.hpp include/pros/adi.hpp \
+ include/pros/rotation.hpp include/lemlib/exitcondition.hpp \
+ include/lemlib/driveCurve.hpp include/lemlib/logger/logger.hpp \
+ include/fmt/core.h include/fmt/format.h include/fmt/core.h \
+ include/fmt/format-inl.h include/lemlib/logger/baseSink.hpp \
+ include/fmt/args.h include/lemlib/logger/message.hpp \
+ include/lemlib/logger/infoSink.hpp \
+ include/lemlib/logger/telemetrySink.hpp
 include/main.h:
 include/api.h:
 include/pros/adi.h:
@@ -849,13 +860,13 @@ include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_pr
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../misc/lv_event.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/../indev/lv_indev.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/core/lv_group.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/lv_conf_internal.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_types.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_ll.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_area.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_timer.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_event.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/core/lv_group.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/lv_conf_internal.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_types.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_ll.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_area.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_timer.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/BongoCatSKILLS/include/liblvgl/misc/lv_event.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h:
 include/liblvgl/core/../stdlib/builtin/lv_tlsf.h:
 include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h:
@@ -1404,3 +1415,26 @@ include/pros/screen.hpp:
 include/pros/screen.h:
 include/pros/vision.hpp:
 include/pros/vision.h:
+include/lemlib/api.hpp:
+include/lemlib/pid.hpp:
+include/lemlib/pose.hpp:
+include/lemlib/util.hpp:
+include/lemlib/chassis/chassis.hpp:
+include/pros/imu.hpp:
+include/lemlib/asset.hpp:
+include/lemlib/chassis/trackingWheel.hpp:
+include/pros/motor_group.hpp:
+include/pros/adi.hpp:
+include/pros/rotation.hpp:
+include/lemlib/exitcondition.hpp:
+include/lemlib/driveCurve.hpp:
+include/lemlib/logger/logger.hpp:
+include/fmt/core.h:
+include/fmt/format.h:
+include/fmt/core.h:
+include/fmt/format-inl.h:
+include/lemlib/logger/baseSink.hpp:
+include/fmt/args.h:
+include/lemlib/logger/message.hpp:
+include/lemlib/logger/infoSink.hpp:
+include/lemlib/logger/telemetrySink.hpp:
