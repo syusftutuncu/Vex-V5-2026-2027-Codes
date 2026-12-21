@@ -139,7 +139,7 @@ void autonomous() {
     chassis.setPose(0, 0, 0);
 
     Claw.move(-127);
-    ClawYukariAsagi.move_absolute(-200, 100);
+    ClawYukariAsagi.move_absolute(-700, 100);
     pros::delay(600);
     Claw.move(0);
     chassis.moveToPose(19.5, -13, -90, 2000, lemlib::MoveToPoseParams{.forwards = false});
@@ -148,6 +148,7 @@ void autonomous() {
     pros::delay(600);
     Claw.move(0);
     pros::delay(200);
+    ClawYukariAsagi.move_absolute(-400, 100);
     chassis.moveToPoint(0, -13, 600, lemlib::MoveToPointParams{.forwards = true});
     chassis.turnToHeading(0,700);
     Lift1.move_absolute(300,250);
