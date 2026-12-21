@@ -39,9 +39,9 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 );
 
 // lateral motion controller
-lemlib::ControllerSettings linearController(28, // proportional gain (kP)
+lemlib::ControllerSettings linearController(12, // proportional gain (kP)
                                             0, // integral gain (kI)
-                                            30, // derivative gain (kD)
+                                            20, // derivative gain (kD)
                                             0, // anti windup
                                             0, // small error range, in inches
                                             0, // small error range timeout, in milliseconds
@@ -138,13 +138,8 @@ void competition_initialize() {}
 void autonomous() {
     chassis.setPose(0, 0, 0);
 
-    chassis.moveToPoint(0, -5, 700);
-    chassis.moveToPoint(0, 5, 700, lemlib::MoveToPointParams{.forwards = false});
-    chassis.moveToPoint(0, -5, 700);
-    chassis.moveToPoint(0, 5, 700, lemlib::MoveToPointParams{.forwards = false});
-
     Claw.move(-127);
-    ClawYukariAsagi.move_absolute(-800, 100);
+    ClawYukariAsagi.move_absolute(-200, 100);
     pros::delay(600);
     Claw.move(0);
     chassis.moveToPose(19.5, -13, -90, 2000, lemlib::MoveToPoseParams{.forwards = false});
@@ -152,6 +147,23 @@ void autonomous() {
     Claw.move(127);
     pros::delay(600);
     Claw.move(0);
+    pros::delay(200);
+    chassis.moveToPoint(0, -13, 600, lemlib::MoveToPointParams{.forwards = true});
+    chassis.turnToHeading(0,700);
+    Lift1.move_absolute(300,250);
+    Lift2.move_absolute(300,250);
+    pros::delay(200);
+    Lift1.move_absolute(-300,250);
+    Lift2.move_absolute(-300,250);
+    
+    chassis.moveToPoint(0, 15, 700);
+    pros::delay(300);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+    pros::delay(300);
+    chassis.moveToPoint(0, 15, 700);
+    pros::delay(300);
+    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+
 
     /*chassis.moveToPoint(0, -13, 700, lemlib::MoveToPointParams{.forwards = false});
     ClawYukariAsagi.move_absolute(-800, 100);
@@ -165,8 +177,7 @@ void autonomous() {
     Claw.move(0);
     /*Lift1.move_absolute(700,100);
     Lift2.move_absolute(700,100);
-    chassis.moveToPoint(0, -17, 600, lemlib::MoveToPointParams{.forwards = true});
-    chassis.turnToHeading(0,700);
+    
 
     */
 
