@@ -138,70 +138,57 @@ void competition_initialize() {}
 void autonomous() {
     chassis.setPose(0, 0, 0);
     ClawYukariAsagi.set_zero_position(0);
+    Lift1.set_zero_position(0);
+    Lift2.set_zero_position(0);
 
-    Claw.move(-127);
-    ClawYukariAsagi.move_absolute(-730, 100);
-    pros::delay(600);
-    Claw.move(0);
+    ClawYukariAsagi.move_absolute(-750, 100);
     chassis.moveToPose(20, -11, -90, 2000, lemlib::MoveToPoseParams{.forwards = false});
-    pros::delay(1700);
+    pros::delay(1300);
     Claw.move(127);
-    pros::delay(600);
+    pros::delay(450);
     Claw.move(0);
     ClawYukariAsagi.move_absolute(-1150, 100);
     pros::delay(200);
     chassis.moveToPoint(0, -13, 600, lemlib::MoveToPointParams{.forwards = true});
     chassis.turnToHeading(0,700);
-    Lift1.move_absolute(500,250);
-    Lift2.move_absolute(500,250);
+    Lift1.move_absolute(500,200);
+    Lift2.move_absolute(500,200);
     pros::delay(200);
-    Lift1.move_absolute(0,250);
-    Lift2.move_absolute(0,250);
+    Lift1.move_absolute(0,200);
+    Lift2.move_absolute(0,200);
     
-    chassis.moveToPoint(0, 15, 700);
+    chassis.moveToPose(0, 3, 0, 1000);
+    /*chassis.moveToPoint(0, 15, 700);
+    pros::delay(300);*/
+    chassis.moveToPoint(0, -1, 300, lemlib::MoveToPointParams{.forwards = false});
     pros::delay(300);
-    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+    chassis.moveToPoint(0, 7, 400);
     pros::delay(300);
-    chassis.moveToPoint(0, 15, 700);
-    pros::delay(300);
-    chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+    //chassis.moveToPoint(0, -3, 500, lemlib::MoveToPointParams{.forwards = false});
 
-    chassis.moveToPose(18, -27, -60, 1500, lemlib::MoveToPoseParams{.forwards = false});
+    chassis.moveToPose(18, -27.5, -60, 1500, lemlib::MoveToPoseParams{.forwards = false});
     pros::delay(1500);
     Claw.move(-127);
-    ClawYukariAsagi.move_absolute(-300, 100);
+    ClawYukariAsagi.move_absolute(-280, 100);
     pros::delay(800);
     Claw.move(0);
-    ClawYukariAsagi.move_absolute(-780, 100);
-    Lift1.move_absolute(1300, 100);
-    Lift2.move_absolute(1300, 100);
-    chassis.moveToPose(31, -1, -140, 1500, lemlib::MoveToPoseParams{.forwards= false});
-    pros::delay(1500);
+    ClawYukariAsagi.move_absolute(-820, 100);
+    Lift1.move_absolute(1550, 200);
+    Lift2.move_absolute(1550, 200);
+    chassis.moveToPose(31.2, -1, -141.5, 1700, lemlib::MoveToPoseParams{.forwards= false});
+    pros::delay(1700);
     Claw.move(127);
-    pros::delay(1000);
+    pros::delay(500);
     Claw.move(0);
-    Lift1.move_absolute(1800, 100);
-    Lift2.move_absolute(1800, 100);
+    Lift1.move_absolute(2000, 200);
+    Lift2.move_absolute(2000, 200);
+    pros::delay(200);
 
-
-    /*chassis.moveToPoint(0, -13, 700, lemlib::MoveToPointParams{.forwards = false});
-    ClawYukariAsagi.move_absolute(-800, 100);
-    chassis.turnToHeading(-90.0,1000);
-    chassis.moveToPoint(19.5, -14, 800, lemlib::MoveToPointParams{.forwards = false});
-    //Lift1.move_absolute(-500, 100);
-    //Lift1.move_absolute(-500, 100);
-    chassis.waitUntilDone();
-    Claw.move_velocity(127);
-    pros::delay(600);
-    Claw.move(0);
-    /*Lift1.move_absolute(700,100);
-    Lift2.move_absolute(700,100);
-    
-
-    */
-
-
-
+    chassis.moveToPoint(13, -28, 600);
+    Lift1.move_absolute(0, 200);
+    Lift2.move_absolute(0, 200);
+    ClawYukariAsagi.move_absolute(-1200, 200);
+    chassis.moveToPose(43, -11, -140, 1500, lemlib::MoveToPoseParams{.forwards = false});
 
 }
 
