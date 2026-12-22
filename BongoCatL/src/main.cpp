@@ -137,25 +137,26 @@ void competition_initialize() {}
 
 void autonomous() {
     chassis.setPose(0, 0, 0);
+    ClawYukariAsagi.set_zero_position(0);
 
     Claw.move(-127);
-    ClawYukariAsagi.move_absolute(-700, 100);
+    ClawYukariAsagi.move_absolute(-730, 100);
     pros::delay(600);
     Claw.move(0);
-    chassis.moveToPose(19.5, -13, -90, 2000, lemlib::MoveToPoseParams{.forwards = false});
-    pros::delay(1500);
+    chassis.moveToPose(20, -11, -90, 2000, lemlib::MoveToPoseParams{.forwards = false});
+    pros::delay(1700);
     Claw.move(127);
     pros::delay(600);
     Claw.move(0);
+    ClawYukariAsagi.move_absolute(-1150, 100);
     pros::delay(200);
-    ClawYukariAsagi.move_absolute(-400, 100);
     chassis.moveToPoint(0, -13, 600, lemlib::MoveToPointParams{.forwards = true});
     chassis.turnToHeading(0,700);
-    Lift1.move_absolute(300,250);
-    Lift2.move_absolute(300,250);
+    Lift1.move_absolute(500,250);
+    Lift2.move_absolute(500,250);
     pros::delay(200);
-    Lift1.move_absolute(-300,250);
-    Lift2.move_absolute(-300,250);
+    Lift1.move_absolute(0,250);
+    Lift2.move_absolute(0,250);
     
     chassis.moveToPoint(0, 15, 700);
     pros::delay(300);
@@ -164,6 +165,23 @@ void autonomous() {
     chassis.moveToPoint(0, 15, 700);
     pros::delay(300);
     chassis.moveToPoint(0, -5, 700, lemlib::MoveToPointParams{.forwards = false});
+
+    chassis.moveToPose(18, -27, -60, 1500, lemlib::MoveToPoseParams{.forwards = false});
+    pros::delay(1500);
+    Claw.move(-127);
+    ClawYukariAsagi.move_absolute(-300, 100);
+    pros::delay(800);
+    Claw.move(0);
+    ClawYukariAsagi.move_absolute(-780, 100);
+    Lift1.move_absolute(1300, 100);
+    Lift2.move_absolute(1300, 100);
+    chassis.moveToPose(31, -1, -140, 1500, lemlib::MoveToPoseParams{.forwards= false});
+    pros::delay(1500);
+    Claw.move(127);
+    pros::delay(1000);
+    Claw.move(0);
+    Lift1.move_absolute(1800, 100);
+    Lift2.move_absolute(1800, 100);
 
 
     /*chassis.moveToPoint(0, -13, 700, lemlib::MoveToPointParams{.forwards = false});
