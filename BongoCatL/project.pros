@@ -636,7 +636,7 @@
     },
     "upload_options": {
       "slot": 2,
-      "icon": "clawbot"
+      "icon": "X"
     },
     "use_early_access": false
   }

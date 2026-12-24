@@ -10,7 +10,7 @@ pros::MotorGroup rightMotors({-1, -2}, pros::MotorGearset::blue); // right motor
 
 //Motors
 pros::Motor Claw(16, pros::MotorGearset::green); // flywheel motor - port 17
-pros::Motor ClawYukariAsagi(18, pros::MotorGearset::green); // arm motor - port 16
+pros::Motor ClawYukariAsagi(20, pros::MotorGearset::green); // arm motor - port 16
 pros::Motor Intake(-8, pros::MotorGearset::green); // intake motor - port 7
 pros::Motor Lift1(-11, pros::MotorGearset::green);
 pros::Motor Lift2(15, pros::MotorGearset::green);
@@ -143,14 +143,14 @@ void autonomous() {
     Lift2.set_zero_position(0);
 
     ClawYukariAsagi.move_absolute(-780, 100);
-    chassis.moveToPose(20, -15.5, -90, 1700, lemlib::MoveToPoseParams{.forwards = false});
+    chassis.moveToPose(21.5, -11, -90, 1700, lemlib::MoveToPoseParams{.forwards = false});
     pros::delay(1700);
     Claw.move(127);
     pros::delay(500);
     Claw.move(0);
     ClawYukariAsagi.move_absolute(-1200, 100);
     pros::delay(200);
-    chassis.moveToPoint(5, -15.5, 600, lemlib::MoveToPointParams{.forwards = true});
+    chassis.moveToPoint(0, -11, 600, lemlib::MoveToPointParams{.forwards = true});
     chassis.turnToHeading(0,700);
     Lift1.move_absolute(500,200);
     Lift2.move_absolute(500,200);
@@ -158,16 +158,16 @@ void autonomous() {
     Lift1.move_absolute(0,200);
     Lift2.move_absolute(0,200);
     
-    chassis.moveToPose(5, 15, 0, 1500);
+    chassis.moveToPose(0, 15, 0, 1500);
     /*chassis.moveToPoint(0, 15, 700);
     pros::delay(300);*/
-    chassis.moveToPoint(5, -5, 300, lemlib::MoveToPointParams{.forwards = false});
+    chassis.moveToPoint(0, -5, 500, lemlib::MoveToPointParams{.forwards = false});
     pros::delay(300);
-    chassis.moveToPoint(5, 15, 700);
+    chassis.moveToPoint(0, 15, 700);
     pros::delay(300);
     //chassis.moveToPoint(0, -3, 500, lemlib::MoveToPointParams{.forwards = false});
 
-    chassis.moveToPose(23.5, -34, -58.5, 1700, lemlib::MoveToPoseParams{.forwards = false});
+    chassis.moveToPose(19, -29, -58.5, 1700, lemlib::MoveToPoseParams{.forwards = false});
     pros::delay(1700);
     Claw.move(-127);
     ClawYukariAsagi.move_absolute(-250, 100);
@@ -176,7 +176,7 @@ void autonomous() {
     ClawYukariAsagi.move_absolute(-800, 100);
     Lift1.move_absolute(1550, 200);
     Lift2.move_absolute(1550, 200);
-    chassis.moveToPose(35, -16, -165, 2500, lemlib::MoveToPoseParams{.forwards= false});
+    chassis.moveToPose(25, -11, -165, 2500, lemlib::MoveToPoseParams{.forwards= false});
     pros::delay(2500);
     Claw.move(127);
     pros::delay(600);

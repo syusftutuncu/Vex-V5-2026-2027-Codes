@@ -10,7 +10,7 @@ pros::MotorGroup rightMotors({-1, -2}, pros::MotorGearset::blue); // right motor
 
 //Motors
 pros::Motor Claw(16, pros::MotorGearset::green); // flywheel motor - port 17
-pros::Motor ClawYukariAsagi(18, pros::MotorGearset::green); // arm motor - port 16
+pros::Motor ClawYukariAsagi(20, pros::MotorGearset::green); // arm motor - port 16
 pros::Motor Intake(-8, pros::MotorGearset::green); // intake motor - port 7
 pros::Motor Lift1(-11, pros::MotorGearset::green);
 pros::Motor Lift2(15, pros::MotorGearset::green);
@@ -172,7 +172,7 @@ void autonomous() {
     ClawYukariAsagi.move_absolute(-250, 100);
     pros::delay(900);
     Claw.move(0);
-    ClawYukariAsagi.move_absolute(-800, 100);
+    ClawYukariAsagi.move_absolute(-790, 100);
     Lift1.move_absolute(1550, 200);
     Lift2.move_absolute(1550, 200);
     chassis.moveToPose(-35, -16, 165, 2500, lemlib::MoveToPoseParams{.forwards= false});
@@ -238,7 +238,7 @@ void opcontrol() {
         if (ClawYukariAsagiFlag == 0 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(-800, 100);
+            ClawYukariAsagi.move_absolute(-830, 100);
             ClawYukariAsagiFlag = 1;
         }
 
