@@ -39,9 +39,9 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 );
 
 // lateral motion controller
-lemlib::ControllerSettings linearController(12, // proportional gain (kP)
+lemlib::ControllerSettings linearController(7, // proportional gain (kP)
                                             0, // integral gain (kI)
-                                            20, // derivative gain (kD)
+                                            40, // derivative gain (kD)
                                             0, // anti windup
                                             0, // small error range, in inches
                                             0, // small error range timeout, in milliseconds
@@ -51,9 +51,9 @@ lemlib::ControllerSettings linearController(12, // proportional gain (kP)
 );
 
 // angular motion controller
-lemlib::ControllerSettings angularController(4, // proportional gain (kP)
+lemlib::ControllerSettings angularController(8, // proportional gain (kP)
                                              0, // integral gain (kI)
-                                             15, // derivative gain (kD)
+                                             63, // derivative gain (kD)
                                              0, // anti windup
                                              0, // small error range, in degrees
                                              0, // small error range timeout, in milliseconds
@@ -141,9 +141,9 @@ void autonomous() {
     Lift1.set_zero_position(0);
     Lift2.set_zero_position(0);
 
-    ClawYukariAsagi.move_absolute(-780, 100);
-    chassis.moveToPose(-20, -15.5, 90, 1700, lemlib::MoveToPoseParams{.forwards = false});
-    pros::delay(1700);
+    ClawYukariAsagi.move_absolute(-825, 100);
+    chassis.moveToPose(-22.7, -16.3, 90, 1900, lemlib::MoveToPoseParams{.forwards = false});
+    pros::delay(1900);
     Claw.move(127);
     pros::delay(500);
     Claw.move(0);
@@ -160,22 +160,22 @@ void autonomous() {
     chassis.moveToPose(-5, 15, 0, 1500);
     /*chassis.moveToPoint(0, 15, 700);
     pros::delay(300);*/
-    chassis.moveToPoint(-5, -5, 300, lemlib::MoveToPointParams{.forwards = false});
+    chassis.moveToPoint(-5, -10, 300, lemlib::MoveToPointParams{.forwards = false, .minSpeed = 90});
     pros::delay(300);
     chassis.moveToPoint(-5, 15, 700);
     pros::delay(300);
     //chassis.moveToPoint(0, -3, 500, lemlib::MoveToPointParams{.forwards = false});
 
-    chassis.moveToPose(-23.5, -34, 58.5, 1700, lemlib::MoveToPoseParams{.forwards = false});
+    chassis.moveToPose(-24.15, -34.8, 58.5, 1700, lemlib::MoveToPoseParams{.forwards = false});
     pros::delay(1700);
     Claw.move(-127);
     ClawYukariAsagi.move_absolute(-250, 100);
     pros::delay(900);
     Claw.move(0);
     ClawYukariAsagi.move_absolute(-790, 100);
-    Lift1.move_absolute(1550, 200);
-    Lift2.move_absolute(1550, 200);
-    chassis.moveToPose(-35, -16, 165, 2500, lemlib::MoveToPoseParams{.forwards= false});
+    Lift1.move_absolute(1618, 200);
+    Lift2.move_absolute(1618, 200);
+    chassis.moveToPose(-35, -15.5, 170, 2500, lemlib::MoveToPoseParams{.forwards= false});
     pros::delay(2500);
     Claw.move(127);
     pros::delay(600);
