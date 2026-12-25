@@ -304,6 +304,10 @@ void opcontrol() {
             ClawYukariAsagi.move_absolute(-1500, 100);
         }
 
+        else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
+            ClawYukariAsagi.move_absolute(0, 200);
+        }
+
         // delay to save resources
         pros::delay(20);
     }
