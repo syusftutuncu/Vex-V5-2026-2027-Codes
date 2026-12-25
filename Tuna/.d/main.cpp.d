@@ -29,9 +29,9 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h \
  include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h \
@@ -42,8 +42,8 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os_none.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h \
  include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h \
@@ -143,39 +143,39 @@ bin/main.cpp.o: src/main.cpp include/main.h include/api.h \
  include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_style.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_color.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_assert.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_style.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_color.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_assert.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_tree.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_anim.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/display/lv_display.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_anim.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/display/lv_display.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_pos.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_scroll.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_bidi.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_bidi.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style_gen.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_obj_style.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_obj_style.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_draw.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_rect.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_label.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_image.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_line.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_arc.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_rect.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_label.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_image.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_line.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_arc.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_class.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_property.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/indev/lv_indev.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_group.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_ll.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_timer.h \
- c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/indev/lv_indev.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_group.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_ll.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_timer.h \
+ C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h \
  include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h \
  include/liblvgl/core/../stdlib/builtin/lv_tlsf.h \
  include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h \
@@ -720,9 +720,9 @@ include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_assert.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_log.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_mem.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/../stdlib/lv_string.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_palette.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color.h:
 include/liblvgl/core/../draw/../misc/../font/../draw/../misc/lv_color_op.h:
@@ -733,8 +733,8 @@ include/liblvgl/core/../draw/../misc/../font/../misc/lv_area.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_entry.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/../../osal/lv_os_none.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/../lv_types.h:
 include/liblvgl/core/../draw/../misc/../font/../misc/cache/lv_cache_private.h:
@@ -834,39 +834,39 @@ include/liblvgl/core/../others/sysmon/lv_sysmon.h:
 include/liblvgl/core/../others/sysmon/../../misc/lv_timer.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/lv_observer.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_style.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_color.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_assert.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_style.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_color.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_assert.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_tree.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_anim.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/display/lv_display.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_anim.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/display/lv_display.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_pos.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_scroll.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_bidi.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_bidi.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_style_gen.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_obj_style.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_obj_style.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_draw.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_rect.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_label.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_image.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_line.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_arc.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_rect.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_label.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_image.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_line.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/draw/lv_draw_arc.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_class.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_property.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_obj_event.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/indev/lv_indev.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_group.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_ll.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_timer.h:
-c:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/indev/lv_indev.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/core/lv_group.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/lv_conf_internal.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_types.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_ll.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_area.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_timer.h:
+C:/Users/syusu/OneDrive/Desktop/Projelerim/Vex/Tuna/include/liblvgl/misc/lv_event.h:
 include/liblvgl/core/../others/sysmon/../../others/observer/../../core/lv_group.h:
 include/liblvgl/core/../stdlib/builtin/lv_tlsf.h:
 include/liblvgl/core/../stdlib/builtin/../../lv_conf_internal.h:
