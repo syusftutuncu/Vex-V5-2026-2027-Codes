@@ -209,7 +209,7 @@ void autonomous() {
     pros::delay(800);
     Claw.move(0);
     chassis.moveToPoint(-52, -6, 1000);
-    chassis.moveToPose(3, -100, -50, 1500);
+    chassis.moveToPose(3, -100, -50, 10000000);
 
 
 
