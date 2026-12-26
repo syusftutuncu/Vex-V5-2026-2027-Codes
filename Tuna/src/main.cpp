@@ -287,21 +287,21 @@ void opcontrol() {
         if (ClawYukariAsagiFlag == 0 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(-1000, 100);
+            ClawYukariAsagi.move_absolute(-830, 200);
             ClawYukariAsagiFlag = 1;
         }
 
         else if (ClawYukariAsagiFlag == 1 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(-1500, 100);
+            ClawYukariAsagi.move_absolute(-1500, 200);
             ClawYukariAsagiFlag = 0;
         }
 
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN))
         {
             /* code */
-            ClawYukariAsagi.move_absolute(0, 100);
+            ClawYukariAsagi.move_absolute(0, 200);
         }
 
         else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
