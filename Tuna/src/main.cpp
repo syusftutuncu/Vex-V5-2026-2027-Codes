@@ -238,6 +238,7 @@ void autonomous() {
  */
 void opcontrol() {
     int ClawYukariAsagiFlag = 0;
+
     // motor brake mode should hold the arm in place once it reaches target
     ClawYukariAsagi.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     //Lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -284,28 +285,32 @@ void opcontrol() {
         }
 
         // Claw 90 derece kontrol
-        if (ClawYukariAsagiFlag == 0 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP))
-        {
-            /* code */
-            ClawYukariAsagi.move_absolute(-830, 200);
-            ClawYukariAsagiFlag = 1;
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            if (ClawYukariAsagiFlag == 0) {
+                ClawYukariAsagi.move_absolute(-818, 100);
+                ClawYukariAsagiFlag = 1;
+            } else if (ClawYukariAsagiFlag == 1) {
+                ClawYukariAsagi.move_absolute(-1500, 100);
+                ClawYukariAsagiFlag = 2;
+            }
         }
 
-        else if (ClawYukariAsagiFlag == 1 && controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP))
-        {
-            /* code */
-            ClawYukariAsagi.move_absolute(-1500, 200);
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            if (ClawYukariAsagiFlag == 1) {
+                // Zaten -818 konumundaysa direkt kapat (0)
+                ClawYukariAsagi.move_absolute(0, 100);
+                ClawYukariAsagiFlag = 0;
+            } else if (ClawYukariAsagiFlag == 2) {
+                // -818 degilse (-1500 ise) once -818 konumuna getir
+                ClawYukariAsagi.move_absolute(-818, 100);
+                ClawYukariAsagiFlag = 1;
+            }
+        }
+
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+            // Sadece kapatma
+            ClawYukariAsagi.move_absolute(0, 100);
             ClawYukariAsagiFlag = 0;
-        }
-
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN))
-        {
-            /* code */
-            ClawYukariAsagi.move_absolute(0, 200);
-        }
-
-        else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)){
-            ClawYukariAsagi.move_absolute(0, 200);
         }
 
         // delay to save resources
